@@ -40,7 +40,7 @@ Implement `design/ui/tokens.md` as CSS custom properties (colors, typography, sp
 ---
 
 ### TASK-003: Sunrise Calculation Utility
-**Priority**: P0 | **Estimate**: 2h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 2h | **Status**: Done
 
 **Description**:
 Implement `getSunrise(latitude, longitude, date): Date | null` wrapping `suncalc`, returning `null` when no sunrise occurs (polar day/night — US-006). Pure function, no React dependency, in `src/lib`.
