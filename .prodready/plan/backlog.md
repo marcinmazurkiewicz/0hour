@@ -76,7 +76,7 @@ Implement the core conversion math: given `systemTime`, today's sunrise, and tom
 ## Sprint 2: Core Features
 
 ### TASK-005: Geolocation Hook
-**Priority**: P0 | **Estimate**: 2h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 2h | **Status**: Done
 
 **Description**:
 Implement `useGeolocation()` wrapping the browser Geolocation API, exposing state: `pending | granted | denied | unsupported`, with the resulting `Location`.
