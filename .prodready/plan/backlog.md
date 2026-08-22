@@ -193,7 +193,7 @@ Verify and adjust layout for 360-430px viewports, ensure touch targets are adequ
 ---
 
 ### TASK-012: Sunrise Accuracy Test Suite
-**Priority**: P0 | **Estimate**: 2h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 2h | **Status**: Done
 
 **Description**:
 Build a dedicated unit test suite validating `getSunrise` (TASK-003) against known reference sunrise times across multiple latitudes and both summer/winter dates (US-005).
