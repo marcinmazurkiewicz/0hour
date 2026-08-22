@@ -57,7 +57,7 @@ Implement `getSunrise(latitude, longitude, date): Date | null` wrapping `suncalc
 ---
 
 ### TASK-004: Zero Hour Time Conversion Utility
-**Priority**: P0 | **Estimate**: 2h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 2h | **Status**: Done
 
 **Description**:
 Implement the core conversion math: given `systemTime`, today's sunrise, and tomorrow's sunrise, compute a `ZeroHourTimeResult` (elapsed time since sunrise, estimated day length) per `data-model/entities.md`.
