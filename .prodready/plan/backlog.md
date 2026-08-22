@@ -93,7 +93,7 @@ Implement `useGeolocation()` wrapping the browser Geolocation API, exposing stat
 ---
 
 ### TASK-006: Live ClockDisplay Component
-**Priority**: P0 | **Estimate**: 3h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 3h | **Status**: Done
 
 **Description**:
 Build the `ClockDisplay` component and a `useZeroHourClock(location)` hook that ticks at least once per second, recomputing elapsed time from `Date.now()` each tick (not accumulating interval ticks) to avoid drift (US-002).
