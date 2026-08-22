@@ -127,7 +127,7 @@ Build the manual coordinate entry form with validation (-90..90 latitude, -180..
 ---
 
 ### TASK-008: Location State Orchestration
-**Priority**: P0 | **Estimate**: 3h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 3h | **Status**: Done
 
 **Description**:
 Wire `useGeolocation` and `LocationForm` into the app's location state machine: auto-detect on load → on denial/unsupported, show `LocationForm` → once located (either source), allow switching to manual entry at any time (US-003, US-004).
