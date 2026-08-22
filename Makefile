@@ -1,4 +1,4 @@
-.PHONY: dev dev-build build test test-unit test-coverage lint lint-fix typecheck format format-check clean help
+.PHONY: dev dev-build build test test-unit test-coverage test-e2e lint lint-fix typecheck format format-check docker-build prod-build prod-up prod-down prod-logs clean help
 
 # ===========================================
 # Development
@@ -27,6 +27,9 @@ test-unit: ## Run unit/component tests
 test-coverage: ## Run tests with coverage
 	npm run test:coverage
 
+test-e2e: ## Run E2E tests (Playwright, real mobile-viewport browser)
+	npm run test:e2e
+
 # ===========================================
 # Code Quality
 # ===========================================
@@ -47,18 +50,40 @@ format-check: ## Check formatting without writing
 	npm run format:check
 
 # ===========================================
+# Production
+# ===========================================
+# No database service: ZeroHourClock has no backend (ADR-002) — the only
+# production service is Caddy, serving the static build. Requires .env
+# with SITE_ADDRESS set to your domain (see .env.example).
+
+docker-build: ## Build the production Docker image (Caddy runner stage)
+	docker build --target runner -t zerohourclock:latest .
+
+prod-build: ## Build production images via docker compose
+	docker compose -f docker-compose.prod.yml build
+
+prod-up: ## Start production environment
+	docker compose -f docker-compose.prod.yml up -d
+
+prod-down: ## Stop production environment
+	docker compose -f docker-compose.prod.yml down
+
+prod-logs: ## View production logs
+	docker compose -f docker-compose.prod.yml logs -f
+
+# ===========================================
 # Cleanup
 # ===========================================
 
 clean: ## Clean build artifacts and containers
 	docker compose down -v
-	rm -rf dist node_modules coverage
+	rm -rf dist node_modules coverage test-results playwright-report
 
 # ===========================================
 # Help
 # ===========================================
 
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
 .DEFAULT_GOAL := help
