@@ -24,7 +24,7 @@ Completed during `/prodready.scaffold` (not Implement) because a real npm projec
 ---
 
 ### TASK-002: Design Tokens & Base Styles
-**Priority**: P0 | **Estimate**: 1h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 1h | **Status**: Done
 
 **Description**:
 Implement `design/ui/tokens.md` as CSS custom properties (colors, typography, spacing, radius) in a global stylesheet, including the monospace clock font and dark-first neutral palette.
