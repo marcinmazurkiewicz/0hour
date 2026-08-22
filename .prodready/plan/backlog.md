@@ -159,7 +159,7 @@ Display a clear message (not a broken/default value) when `getSunrise` returns `
 ---
 
 ### TASK-010: App Screen Composition
-**Priority**: P0 | **Estimate**: 3h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 3h | **Status**: Done
 
 **Description**:
 Assemble `AppShell`, `Header`, `Footer`, and the four screen states (Loading / Located / No sunrise / Manual entry) from `design/ui/components.md` into the complete app.
