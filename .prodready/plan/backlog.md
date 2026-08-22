@@ -209,7 +209,7 @@ Build a dedicated unit test suite validating `getSunrise` (TASK-003) against kno
 ---
 
 ### TASK-013: End-to-End Test Suite
-**Priority**: P1 | **Estimate**: 3h | **Status**: Ready
+**Priority**: P1 | **Estimate**: 3h | **Status**: Done
 
 **Description**:
 Implement Playwright E2E tests mapped from the four `.feature` files in `define/test-scenarios/`, run against a mobile viewport.

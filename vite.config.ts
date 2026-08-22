@@ -9,5 +9,9 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
     globals: true,
+    // tests/e2e/*.spec.ts are Playwright tests (run via `npm run test:e2e`),
+    // not Vitest — exclude them so their `test`/`expect` globals don't
+    // collide with Vitest's.
+    exclude: ['node_modules/**', 'tests/e2e/**'],
   },
 })
