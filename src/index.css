@@ -2,13 +2,15 @@
   /* Brand */
   --color-primary: #f97316;
   --color-primary-dark: #c2410c;
-  --color-secondary: #6366f1;
+  /* Lighter than the original design-token indigo (#6366f1) so it reaches
+     WCAG AA (4.5:1) as text on --color-background; see contrast.test.ts. */
+  --color-secondary: #818cf8;
 
   /* Semantic */
   --color-success: #22c55e;
   --color-warning: #f59e0b;
   --color-error: #ef4444;
-  --color-info: #6366f1;
+  --color-info: #818cf8;
 
   /* Neutral (dark-first) */
   --color-background: #0f172a;

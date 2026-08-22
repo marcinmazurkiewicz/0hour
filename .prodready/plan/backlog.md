@@ -225,7 +225,7 @@ Implement Playwright E2E tests mapped from the four `.feature` files in `define/
 ---
 
 ### TASK-014: Loading & Accessibility Polish
-**Priority**: P1 | **Estimate**: 2h | **Status**: Ready
+**Priority**: P1 | **Estimate**: 2h | **Status**: Done
 
 **Description**:
 Polish the loading state (spinner while geolocation is pending) and basic accessibility (labels, focus order, color contrast against the dark palette).
