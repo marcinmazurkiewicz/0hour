@@ -110,7 +110,7 @@ Build the `ClockDisplay` component and a `useZeroHourClock(location)` hook that 
 ---
 
 ### TASK-007: LocationForm Component
-**Priority**: P0 | **Estimate**: 2h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 2h | **Status**: Done
 
 **Description**:
 Build the manual coordinate entry form with validation (-90..90 latitude, -180..180 longitude) per US-004.
