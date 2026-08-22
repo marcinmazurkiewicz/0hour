@@ -1,0 +1,27 @@
+openapi: 3.1.0
+info:
+  title: ZeroHourClock API
+  version: 1.0.0
+  description: >
+    ZeroHourClock has no server-side API. Per ADR-002 (No Backend, No
+    Database), the application is a static, client-only bundle: sunrise
+    calculation, geolocation handling, and the live Zero Hour Time clock
+    all run entirely in the browser using the system clock and
+    user-supplied coordinates. There are no HTTP endpoints for the
+    application's functional requirements (US-001 through US-007).
+
+    This file is kept as the canonical place to define an API contract
+    if a future phase reintroduces server-side state (see pattern.md ->
+    "Future Considerations"). It intentionally declares zero paths for
+    MVP.
+
+servers:
+  - url: https://zerohourclock.example
+    description: Production (static site, no API server)
+
+tags: []
+
+paths: {}
+
+components:
+  schemas: {}

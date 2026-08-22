@@ -1,0 +1,47 @@
+flowchart TD
+    subgraph Sprint1[Sprint 1: Foundation]
+        T001[TASK-001: Project Scaffolding]
+        T002[TASK-002: Design Tokens & Base Styles]
+        T003[TASK-003: Sunrise Calculation Utility]
+        T004[TASK-004: Zero Hour Time Conversion Utility]
+    end
+
+    subgraph Sprint2[Sprint 2: Core Features]
+        T005[TASK-005: Geolocation Hook]
+        T006[TASK-006: Live ClockDisplay Component]
+        T007[TASK-007: LocationForm Component]
+        T008[TASK-008: Location State Orchestration]
+        T009[TASK-009: NoSunriseMessage Component]
+        T010[TASK-010: App Screen Composition]
+    end
+
+    subgraph Sprint3[Sprint 3: Polish & Validation]
+        T011[TASK-011: Mobile-First Responsive Polish]
+        T012[TASK-012: Sunrise Accuracy Test Suite]
+        T013[TASK-013: End-to-End Test Suite]
+        T014[TASK-014: Loading & Accessibility Polish]
+    end
+
+    T001 --> T002
+    T001 --> T003
+    T001 --> T005
+    T001 --> T007
+    T003 --> T004
+    T003 --> T009
+    T004 --> T006
+    T005 --> T008
+    T007 --> T008
+    T006 --> T010
+    T008 --> T010
+    T009 --> T010
+    T002 --> T011
+    T010 --> T011
+    T010 --> T014
+    T003 --> T012
+    T011 --> T013
+    T012 --> T013
+
+    style T001 fill:#10B981
+    style T002 fill:#10B981
+    style T003 fill:#10B981
+    style T004 fill:#10B981

@@ -1,0 +1,11 @@
+# See ADR-004 (design/architecture/adr/ADR-004-reverse-proxy-https.md).
+# SITE_ADDRESS defaults to ":80" so this works out of the box in local/dev
+# and CI verification without a real domain. In production
+# (docker-compose.prod.yml, Build phase), SITE_ADDRESS is set to the real
+# domain and Caddy automatically provisions a Let's Encrypt certificate.
+{$SITE_ADDRESS::80} {
+	root * /srv
+	encode gzip
+	file_server
+	try_files {path} /index.html
+}

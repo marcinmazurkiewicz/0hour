@@ -1,0 +1,34 @@
+# Git
+.git
+.gitignore
+
+# Dependencies
+node_modules
+
+# Build
+dist
+dist-ssr
+coverage
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea
+.vscode
+*.swp
+
+# Testing
+test-results
+playwright-report
+blob-report
+
+# Misc
+*.md
+!README.md
+.DS_Store
+
+# ProdReady artifacts
+.prodready

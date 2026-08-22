@@ -1,0 +1,9 @@
+-- ZeroHourClock: no persistent database schema.
+--
+-- Per constitution.md (Non-Negotiables: no login; Non-Goals: no accounts,
+-- no history, no data export, no user data collection) and entities.md,
+-- this application is stateless: it computes a Zero Hour Time result from
+-- a Location on demand and stores nothing between requests or sessions.
+--
+-- No tables are defined. If a future phase introduces persistence
+-- (explicitly out of MVP scope), this file is where the schema will live.

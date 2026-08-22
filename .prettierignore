@@ -1,0 +1,12 @@
+# ProdReady spec artifacts and agent config — not application code
+.prodready
+.claude
+.idea
+
+# Generated / vendor
+node_modules
+dist
+coverage
+
+# Markdown docs are hand-formatted, not enforced by Prettier
+*.md

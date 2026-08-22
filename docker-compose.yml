@@ -1,0 +1,16 @@
+# Development environment. No database service: ZeroHourClock has no
+# backend and no persistence by design (see ADR-002). The single "app"
+# service runs the Vite dev server with hot module reload.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: deps
+    working_dir: /app
+    ports:
+      - '5173:5173'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
