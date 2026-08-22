@@ -177,7 +177,7 @@ Assemble `AppShell`, `Header`, `Footer`, and the four screen states (Loading / L
 ## Sprint 3: Polish & Validation
 
 ### TASK-011: Mobile-First Responsive Polish
-**Priority**: P0 | **Estimate**: 2h | **Status**: Ready
+**Priority**: P0 | **Estimate**: 2h | **Status**: Done
 
 **Description**:
 Verify and adjust layout for 360-430px viewports, ensure touch targets are adequately sized, and check load weight (US-007).

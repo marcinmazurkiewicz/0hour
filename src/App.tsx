@@ -1,3 +1,4 @@
+import './App.css'
 import { useActiveLocation } from './hooks/useActiveLocation'
 import { useZeroHourClock } from './hooks/useZeroHourClock'
 import { ClockDisplay } from './components/ClockDisplay'
