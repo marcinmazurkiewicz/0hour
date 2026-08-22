@@ -8,4 +8,14 @@
 	encode gzip
 	file_server
 	try_files {path} /index.html
+
+	# Security headers (OWASP A05 — Security Misconfiguration). The app
+	# loads no remote/inline scripts or styles, so a strict CSP is safe.
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "geolocation=(self)"
+		Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+		X-Frame-Options DENY
+	}
 }
