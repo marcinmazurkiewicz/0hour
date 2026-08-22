@@ -144,7 +144,7 @@ Wire `useGeolocation` and `LocationForm` into the app's location state machine: 
 ---
 
 ### TASK-009: NoSunriseMessage Component
-**Priority**: P1 | **Estimate**: 1h | **Status**: Ready
+**Priority**: P1 | **Estimate**: 1h | **Status**: Done
 
 **Description**:
 Display a clear message (not a broken/default value) when `getSunrise` returns `null` for the active location and date (US-006), with a way back to `LocationForm`.
