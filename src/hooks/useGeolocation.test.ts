@@ -44,17 +44,27 @@ describe('useGeolocation', () => {
     })
   })
 
-  // AC-3 (US-004 AC1): denial is a distinguishable state
-  it('transitions to denied when the browser prompt is rejected', async () => {
+  // AC-3 (US-004 AC1): denial is a distinguishable state, with a reason a
+  // caller can use to explain what actually went wrong — permission denial
+  // and "the device/browser couldn't determine a position" (e.g. no
+  // geolocation backend available, common on Linux without geoclue) are
+  // different situations that look identical without this.
+  it.each([
+    [1, 'permission-denied'],
+    [2, 'position-unavailable'],
+    [3, 'timeout'],
+    [999, 'unknown'],
+  ] as const)('maps error code %i to reason %s', async (code, reason) => {
     stubGeolocation({
       getCurrentPosition: vi.fn((_success: PositionCallback, error: PositionErrorCallback) => {
-        error({ code: 1, message: 'User denied Geolocation' } as GeolocationPositionError)
+        error({ code, message: 'error' } as GeolocationPositionError)
       }),
     } as unknown as Geolocation)
 
     const { result } = renderHook(() => useGeolocation())
 
     await waitFor(() => expect(result.current.status).toBe('denied'))
+    expect(result.current).toMatchObject({ status: 'denied', reason })
   })
 
   // AC-3 (US-004 AC1): unsupported browsers are a distinguishable state

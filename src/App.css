@@ -115,6 +115,34 @@ button:hover {
   border: 1px solid var(--color-border);
 }
 
+.geolocation-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+  /* No surface background: --color-error only clears WCAG AA (4.5:1) on
+     --color-background (4.74:1), not on --color-surface (3.89:1) — see
+     contrast.test.ts. */
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-lg);
+}
+
+.geolocation-error p {
+  margin: 0;
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
+.geolocation-error button {
+  min-height: 2.75rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  background: transparent;
+  color: var(--color-secondary);
+  border: 1px solid var(--color-border);
+}
+
 .no-sunrise-message {
   display: flex;
   flex-direction: column;

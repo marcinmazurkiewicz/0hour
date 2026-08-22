@@ -1,11 +1,27 @@
 import { useEffect, useState } from 'react'
 import type { Location } from '../types/location'
 
+export type GeolocationErrorReason =
+  'permission-denied' | 'position-unavailable' | 'timeout' | 'unknown'
+
 export type GeolocationState =
   | { status: 'pending' }
   | { status: 'granted'; location: Location }
-  | { status: 'denied' }
+  | { status: 'denied'; reason: GeolocationErrorReason }
   | { status: 'unsupported' }
+
+function toReason(code: number): GeolocationErrorReason {
+  switch (code) {
+    case 1:
+      return 'permission-denied'
+    case 2:
+      return 'position-unavailable'
+    case 3:
+      return 'timeout'
+    default:
+      return 'unknown'
+  }
+}
 
 /** Requests the browser's geolocation once on mount. See US-003, US-004. */
 export function useGeolocation(): GeolocationState {
@@ -29,8 +45,8 @@ export function useGeolocation(): GeolocationState {
           },
         })
       },
-      () => {
-        setState({ status: 'denied' })
+      (error) => {
+        setState({ status: 'denied', reason: toReason(error.code) })
       },
     )
   }, [])

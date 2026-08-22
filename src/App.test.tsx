@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { useActiveLocation } from './hooks/useActiveLocation'
@@ -48,6 +48,36 @@ describe('App', () => {
     render(<App />)
 
     expect(screen.getByLabelText(/latitude/i)).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  // Reproduces the reported bug: geolocation fails (for any reason) and the
+  // user lands on the manual form with no explanation and no way to retry
+  // without a full page reload.
+  it('explains why geolocation failed and offers a retry when it caused the manual form', () => {
+    setActiveLocation({
+      status: 'needs-manual',
+      setManualLocation: vi.fn(),
+      geolocationErrorReason: 'position-unavailable',
+    })
+    render(<App />)
+
+    expect(screen.getByRole('alert')).toHaveTextContent(/couldn't determine your location/i)
+    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument()
+  })
+
+  it('retrying geolocation causes a fresh useActiveLocation call', () => {
+    setActiveLocation({
+      status: 'needs-manual',
+      setManualLocation: vi.fn(),
+      geolocationErrorReason: 'permission-denied',
+    })
+    render(<App />)
+
+    const callsBefore = mockUseActiveLocation.mock.calls.length
+    fireEvent.click(screen.getByRole('button', { name: /try again/i }))
+
+    expect(mockUseActiveLocation.mock.calls.length).toBeGreaterThan(callsBefore)
   })
 
   // Screen state 2: Located — both clocks and the source badge

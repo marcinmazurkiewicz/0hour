@@ -37,12 +37,15 @@ describe('useActiveLocation', () => {
   })
 
   // AC-2 (US-004 AC1): denied/unsupported geolocation automatically shows the manual form
-  it('needs manual entry when geolocation is denied', () => {
-    setGeolocation({ status: 'denied' })
+  it('needs manual entry when geolocation is denied, carrying the error reason', () => {
+    setGeolocation({ status: 'denied', reason: 'position-unavailable' })
 
     const { result } = renderHook(() => useActiveLocation())
 
-    expect(result.current.status).toBe('needs-manual')
+    expect(result.current).toMatchObject({
+      status: 'needs-manual',
+      geolocationErrorReason: 'position-unavailable',
+    })
   })
 
   it('needs manual entry when geolocation is unsupported', () => {
@@ -72,7 +75,7 @@ describe('useActiveLocation', () => {
 
   // Submitting the manual form makes that location active
   it('becomes active with the manual location once submitted', () => {
-    setGeolocation({ status: 'denied' })
+    setGeolocation({ status: 'denied', reason: 'permission-denied' })
 
     const { result } = renderHook(() => useActiveLocation())
     expect(result.current.status).toBe('needs-manual')

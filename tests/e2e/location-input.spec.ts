@@ -23,6 +23,21 @@ test.describe('Location input', () => {
     await expect(page.getByLabel(/longitude/i)).toBeVisible()
   })
 
+  test('explains why geolocation failed and lets the user retry', async ({ page, context }) => {
+    await context.clearPermissions()
+    await page.goto('/')
+
+    await expect(page.getByRole('alert')).toContainText(/denied/i)
+    const retryButton = page.getByRole('button', { name: /try again/i })
+    await expect(retryButton).toBeVisible()
+
+    // Retrying re-attempts geolocation (still denied in this browser
+    // context) rather than crashing or getting stuck.
+    await retryButton.click()
+    await expect(page.getByLabel(/latitude/i)).toBeVisible()
+    await expect(page.getByRole('alert')).toContainText(/denied/i)
+  })
+
   test('valid manual coordinates show the clocks', async ({ page, context }) => {
     await context.clearPermissions()
     await page.goto('/')
@@ -46,7 +61,7 @@ test.describe('Location input', () => {
     await page.getByLabel(/longitude/i).fill('21.0122')
     await page.getByRole('button', { name: /use this location/i }).click()
 
-    await expect(page.getByRole('alert')).toBeVisible()
+    await expect(page.getByText(/enter a latitude between/i)).toBeVisible()
     await expect(page.getByText('System Time')).not.toBeVisible()
   })
 

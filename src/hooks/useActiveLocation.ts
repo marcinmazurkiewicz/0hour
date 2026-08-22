@@ -1,10 +1,17 @@
 import { useState } from 'react'
-import { useGeolocation } from './useGeolocation'
+import { useGeolocation, type GeolocationErrorReason } from './useGeolocation'
 import type { Location } from '../types/location'
 
 export type ActiveLocationState =
   | { status: 'pending' }
-  | { status: 'needs-manual'; setManualLocation: (location: Location) => void }
+  | {
+      status: 'needs-manual'
+      setManualLocation: (location: Location) => void
+      /** Set when this state was reached because geolocation failed (vs. the
+       *  user explicitly choosing to switch to manual entry) — lets the UI
+       *  explain what went wrong instead of leaving it unexplained. */
+      geolocationErrorReason?: GeolocationErrorReason
+    }
   | { status: 'active'; location: Location; requestManualEntry: () => void }
 
 /**
@@ -38,5 +45,9 @@ export function useActiveLocation(): ActiveLocationState {
     return { status: 'active', location: geolocation.location, requestManualEntry }
   }
 
-  return { status: 'needs-manual', setManualLocation }
+  return {
+    status: 'needs-manual',
+    setManualLocation,
+    geolocationErrorReason: geolocation.status === 'denied' ? geolocation.reason : undefined,
+  }
 }
