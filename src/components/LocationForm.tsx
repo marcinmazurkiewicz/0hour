@@ -1,15 +1,30 @@
-import { useState, type FormEvent } from 'react'
+import { forwardRef, useImperativeHandle, useState, type FormEvent } from 'react'
 import { isValidLatitude, isValidLongitude, type Location } from '../types/location'
 
 export interface LocationFormProps {
   onSubmit: (location: Location) => void
 }
 
+export interface LocationFormHandle {
+  /** Fills the latitude/longitude fields, e.g. from a map click. Does not submit. */
+  setCoordinates: (latitude: number, longitude: number) => void
+}
+
 /** Manual coordinate entry — the fallback when geolocation is denied or unsupported (US-004). */
-export function LocationForm({ onSubmit }: LocationFormProps) {
+export const LocationForm = forwardRef<LocationFormHandle, LocationFormProps>(function LocationForm(
+  { onSubmit },
+  ref,
+) {
   const [latitude, setLatitude] = useState('')
   const [longitude, setLongitude] = useState('')
   const [error, setError] = useState<string | null>(null)
+
+  useImperativeHandle(ref, () => ({
+    setCoordinates(newLatitude: number, newLongitude: number) {
+      setLatitude(String(newLatitude))
+      setLongitude(String(newLongitude))
+    },
+  }))
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -58,4 +73,4 @@ export function LocationForm({ onSubmit }: LocationFormProps) {
       <button type="submit">Use this location</button>
     </form>
   )
-}
+})

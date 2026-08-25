@@ -19,4 +19,8 @@ describe('describeGeolocationError', () => {
   it('has a fallback message for an unknown reason', () => {
     expect(describeGeolocationError('unknown')).toMatch(/went wrong/i)
   })
+
+  it('explains that the page needs a secure connection', () => {
+    expect(describeGeolocationError('insecure-context')).toMatch(/https|secure/i)
+  })
 })

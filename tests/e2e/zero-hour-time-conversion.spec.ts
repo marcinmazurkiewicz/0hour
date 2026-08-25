@@ -15,6 +15,7 @@ test.describe('Zero Hour Time conversion', () => {
     page,
   }) => {
     await page.goto('/')
+    await page.getByRole('button', { name: /my location/i }).click()
 
     const systemTime = page.locator('.clock-display', { hasText: 'System Time' })
     const zeroHourTime = page.locator('.clock-display', { hasText: 'Zero Hour Time' })
@@ -25,6 +26,7 @@ test.describe('Zero Hour Time conversion', () => {
 
   test('the clocks tick forward without a page reload', async ({ page }) => {
     await page.goto('/')
+    await page.getByRole('button', { name: /my location/i }).click()
 
     const systemTimeValue = page
       .locator('.clock-display', { hasText: 'System Time' })

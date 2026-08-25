@@ -17,5 +17,7 @@ export function describeGeolocationError(reason: GeolocationErrorReason): string
       return 'Getting your location took too long.'
     case 'unknown':
       return 'Something went wrong while getting your location.'
+    case 'insecure-context':
+      return "This page isn't served over a secure connection (HTTPS), so browsers block location access here — enter it manually below instead."
   }
 }

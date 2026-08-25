@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { createRef } from 'react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { LocationForm } from './LocationForm'
+import { LocationForm, type LocationFormHandle } from './LocationForm'
 
 function fillAndSubmit(latitude: string, longitude: string) {
   fireEvent.change(screen.getByLabelText(/latitude/i), { target: { value: latitude } })
@@ -52,5 +53,20 @@ describe('LocationForm', () => {
 
     expect(onSubmit).not.toHaveBeenCalled()
     expect(screen.getByRole('alert')).toBeInTheDocument()
+  })
+
+  // Lets an external picker (e.g. the map) fill the fields without submitting
+  it('fills the fields via the imperative handle without submitting', () => {
+    const onSubmit = vi.fn()
+    const ref = createRef<LocationFormHandle>()
+    render(<LocationForm ref={ref} onSubmit={onSubmit} />)
+
+    act(() => {
+      ref.current?.setCoordinates(52.2297, 21.0122)
+    })
+
+    expect(screen.getByLabelText(/latitude/i)).toHaveValue('52.2297')
+    expect(screen.getByLabelText(/longitude/i)).toHaveValue('21.0122')
+    expect(onSubmit).not.toHaveBeenCalled()
   })
 })

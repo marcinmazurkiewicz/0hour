@@ -5,6 +5,10 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // maplibre-gl loads its own worker via a `new URL(...)` import that Vite's
+  // dep pre-bundler can't follow, producing a spurious "file does not
+  // exist... maplibre-gl-worker.mjs" warning on every dev/e2e run otherwise.
+  optimizeDeps: { exclude: ['maplibre-gl'] },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],

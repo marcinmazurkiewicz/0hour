@@ -16,7 +16,7 @@ Verified by: ProdReady
 - [x] No critical/high/medium/low vulnerabilities in dependencies (`npm audit`: 0)
 - [x] No secrets in codebase (gitleaks: clean)
 - [x] OWASP Top 10 addressed — most categories N/A by architecture (no server, no auth, no database); applicable ones (injection, misconfiguration, vulnerable components, integrity) pass
-- [x] Security headers configured (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options) — added and verified live during this phase
+- [x] Security headers configured (CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options) — added and verified live during this phase; CSP later extended narrowly (connect-src/img-src/worker-src) for the OpenFreeMap location-map picker, see ADR-005 and security-report.md
 - [N/A] Authentication — none exists, by design (ADR-003)
 - [x] Input validation on the one user input surface that exists (manual latitude/longitude)
 
@@ -25,7 +25,7 @@ Verified by: ProdReady
 - [x] Core Web Vitals meet targets — LCP 1.5s, CLS 0, Lighthouse Performance 99/100
 - [N/A] API response times — no API exists
 - [N/A] Database query optimization — no database exists
-- [x] Production bundle well under budget (~67 kB total gzip vs. 200 kB target)
+- [x] Production bundle well under budget (~67 kB total gzip vs. 200 kB target) for the core app. The OpenFreeMap location-map picker (`maplibre-gl`) is lazy-loaded as a separate ~248 kB gzip chunk, fetched only when the manual-entry flow is reached — not part of the initial/geolocation-granted-path bundle
 
 ## Testing
 

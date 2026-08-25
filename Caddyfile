@@ -9,13 +9,16 @@
 	file_server
 	try_files {path} /index.html
 
-	# Security headers (OWASP A05 — Security Misconfiguration). The app
-	# loads no remote/inline scripts or styles, so a strict CSP is safe.
+	# Security headers (OWASP A05 — Security Misconfiguration). The app is
+	# otherwise fully self-contained; the exceptions are map tiles from
+	# OpenFreeMap (ADR-005) and place-name search via Nominatim (ADR-006)
+	# for the location picker, scoped narrowly via connect-src/img-src/
+	# worker-src rather than relaxing default-src.
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		Permissions-Policy "geolocation=(self)"
-		Content-Security-Policy "default-src 'self'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://nominatim.openstreetmap.org; img-src 'self' data:; worker-src 'self' blob:; frame-ancestors 'none'"
 		X-Frame-Options DENY
 	}
 }

@@ -8,9 +8,37 @@
   gap: var(--spacing-6);
 }
 
+.app-shell > header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
 .app-shell > header h1 {
   font-size: var(--font-size-xl);
   margin: 0;
+}
+
+.app-tabs {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.app-tabs__tab {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.app-tabs__tab[aria-selected='true'] {
+  background: var(--color-primary-dark);
+  color: var(--color-text-primary);
+  border-color: var(--color-primary-dark);
 }
 
 .app-shell > main {
@@ -45,6 +73,92 @@
   font-family: var(--font-clock);
   font-size: var(--font-size-clock);
   font-variant-numeric: tabular-nums;
+}
+
+.sunrise-info {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin: 0;
+}
+
+.location-map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.location-map__hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.location-map__canvas {
+  height: 16rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.location-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.location-search__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.location-search__field label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.location-search__field input {
+  min-height: 2.75rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-base);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.location-search__status {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.location-search__error {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.location-search__results {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  margin: 0;
+  padding: 0;
+}
+
+.location-search__result button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
 }
 
 .location-form {
@@ -134,13 +248,22 @@ button:hover {
   font-size: var(--font-size-sm);
 }
 
-.geolocation-error button {
-  min-height: 2.75rem;
-  padding: var(--spacing-2) var(--spacing-3);
+.location-request {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  text-align: center;
+}
+
+.location-request__hint {
   font-size: var(--font-size-sm);
-  background: transparent;
-  color: var(--color-secondary);
-  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.location-request button {
+  width: 100%;
 }
 
 .no-sunrise-message {
@@ -155,4 +278,43 @@ button:hover {
 .loading-indicator {
   text-align: center;
   color: var(--color-text-secondary);
+}
+
+.location-compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.location-compare__intro {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.location-compare__slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.location-compare__slot h2 {
+  font-size: var(--font-size-base);
+  margin: 0;
+}
+
+.location-compare__hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+  text-align: center;
+}
+
+.location-compare__result {
+  font-size: var(--font-size-sm);
+  text-align: center;
+  padding: var(--spacing-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  margin: 0;
 }

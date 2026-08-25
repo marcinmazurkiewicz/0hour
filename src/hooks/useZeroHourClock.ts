@@ -6,7 +6,13 @@ import type { Location } from '../types/location'
 export type ZeroHourClockState =
   | { status: 'loading' }
   | { status: 'no-sunrise' }
-  | { status: 'active'; systemTime: Date; elapsedMs: number; dayLengthMs: number }
+  | {
+      status: 'active'
+      systemTime: Date
+      elapsedMs: number
+      dayLengthMs: number
+      sunriseTime: Date
+    }
 
 function addDays(date: Date, days: number): Date {
   const result = new Date(date)
@@ -56,5 +62,11 @@ export function useZeroHourClock(location: Location | null): ZeroHourClockState 
 
   const { elapsedMs, dayLengthMs } = computeZeroHourTime(now, bracket.previous, bracket.next)
 
-  return { status: 'active', systemTime: now, elapsedMs, dayLengthMs }
+  return {
+    status: 'active',
+    systemTime: now,
+    elapsedMs,
+    dayLengthMs,
+    sunriseTime: bracket.previous,
+  }
 }

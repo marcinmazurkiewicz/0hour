@@ -52,7 +52,11 @@ describe('useZeroHourClock', () => {
 
     const { result } = renderHook(() => useZeroHourClock(LOCATION))
 
-    expect(result.current).toMatchObject({ status: 'active', elapsedMs: 2 * 60 * 60 * 1000 })
+    expect(result.current).toMatchObject({
+      status: 'active',
+      elapsedMs: 2 * 60 * 60 * 1000,
+      sunriseTime: new Date('2026-06-21T04:00:00.000Z'),
+    })
 
     act(() => {
       vi.advanceTimersByTime(3000)

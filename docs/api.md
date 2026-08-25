@@ -12,8 +12,13 @@ If you're integrating with the app's logic directly (e.g. contributing to it), t
 |---|---|
 | `getSunrise(latitude, longitude, date)` | `src/lib/sunrise.ts` — sunrise `Date`, or `null` if none that day |
 | `computeZeroHourTime(now, previousSunrise, nextSunrise)` | `src/lib/zeroHourTime.ts` — elapsed time since sunrise + current day length |
-| `useGeolocation()` | `src/hooks/useGeolocation.ts` — browser geolocation state machine |
-| `useActiveLocation()` | `src/hooks/useActiveLocation.ts` — geolocation + manual entry orchestration |
+| `useGeolocation()` | `src/hooks/useGeolocation.ts` — browser geolocation state machine; never prompts on its own, only via the returned `request()` |
+| `useActiveLocation()` | `src/hooks/useActiveLocation.ts` — geolocation + manual entry orchestration; starts in `needs-manual` and only requests geolocation when the caller invokes `requestGeolocation()` |
 | `useZeroHourClock(location)` | `src/hooks/useZeroHourClock.ts` — the ticking clock |
+| `useLocationMap(containerRef, onSelect)` | `src/hooks/useLocationMap.ts` — renders an OpenFreeMap/MapLibre map, reports clicks or `flyTo()` calls as coordinates |
+| `searchPlaces(query, signal?)` | `src/lib/searchPlaces.ts` — looks up place names via Nominatim, returning up to 5 matches as coordinates |
+| `usePlaceSearch()` | `src/hooks/usePlaceSearch.ts` — debounced place-name search state backing the location search box |
+| `compareZeroHourTime(elapsedMsA, elapsedMsB)` | `src/lib/compareZeroHourTime.ts` — which of two locations' Zero Hour Time is further along, and by how much |
+| `useLocationCompare()` | `src/hooks/useLocationCompare.ts` — two independently-picked locations, each with its own live `useZeroHourClock`, backing the Compare tab |
 
 These are documented by their own unit tests (`*.test.ts` next to each file).

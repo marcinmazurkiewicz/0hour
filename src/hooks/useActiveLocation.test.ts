@@ -10,14 +10,32 @@ vi.mock('./useGeolocation', () => ({
 
 const mockUseGeolocation = vi.mocked(useGeolocation)
 
-function setGeolocation(state: GeolocationState) {
-  mockUseGeolocation.mockReturnValue(state)
+function setGeolocation(state: GeolocationState, request = vi.fn()) {
+  mockUseGeolocation.mockReturnValue({ state, request })
+  return request
 }
 
 const AUTO_LOCATION: Location = { latitude: 52.2297, longitude: 21.0122, source: 'geolocation' }
 const MANUAL_LOCATION: Location = { latitude: 10, longitude: 10, source: 'manual' }
 
 describe('useActiveLocation', () => {
+  // Default landing state: no geolocation attempt has been made yet, and
+  // none happens automatically — the caller must invoke requestGeolocation().
+  it('needs manual entry from the start, with no error and a requestGeolocation action, and never calls request() itself', () => {
+    const request = setGeolocation({ status: 'idle' })
+
+    const { result } = renderHook(() => useActiveLocation())
+
+    expect(result.current).toMatchObject({
+      status: 'needs-manual',
+      geolocationErrorReason: undefined,
+    })
+    expect(
+      result.current.status === 'needs-manual' ? result.current.requestGeolocation : null,
+    ).toBeInstanceOf(Function)
+    expect(request).not.toHaveBeenCalled()
+  })
+
   it('is pending while geolocation is pending', () => {
     setGeolocation({ status: 'pending' })
 
@@ -26,8 +44,6 @@ describe('useActiveLocation', () => {
     expect(result.current.status).toBe('pending')
   })
 
-  // AC-1 (US-003 AC1): granted geolocation flows straight to the active
-  // location, no manual form shown
   it('is active with the geolocation-sourced location when granted', () => {
     setGeolocation({ status: 'granted', location: AUTO_LOCATION })
 
@@ -36,7 +52,6 @@ describe('useActiveLocation', () => {
     expect(result.current).toMatchObject({ status: 'active', location: AUTO_LOCATION })
   })
 
-  // AC-2 (US-004 AC1): denied/unsupported geolocation automatically shows the manual form
   it('needs manual entry when geolocation is denied, carrying the error reason', () => {
     setGeolocation({ status: 'denied', reason: 'position-unavailable' })
 
@@ -48,16 +63,44 @@ describe('useActiveLocation', () => {
     })
   })
 
-  it('needs manual entry when geolocation is unsupported', () => {
+  it('needs manual entry with requestGeolocation set to null when unsupported', () => {
     setGeolocation({ status: 'unsupported' })
 
     const { result } = renderHook(() => useActiveLocation())
 
-    expect(result.current.status).toBe('needs-manual')
+    expect(result.current).toMatchObject({ status: 'needs-manual', requestGeolocation: null })
   })
 
-  // AC-4 (US-004 AC4): a visible action switches to manual entry even after
-  // auto-detection succeeded
+  // Insecure context is structural (retrying can't help), unlike a real
+  // permission denial — so the button is hidden here too, not just the
+  // error explained.
+  it('needs manual entry with requestGeolocation set to null when the context is insecure', () => {
+    setGeolocation({ status: 'denied', reason: 'insecure-context' })
+
+    const { result } = renderHook(() => useActiveLocation())
+
+    expect(result.current).toMatchObject({
+      status: 'needs-manual',
+      requestGeolocation: null,
+      geolocationErrorReason: 'insecure-context',
+    })
+  })
+
+  it('requestGeolocation calls the underlying request()', () => {
+    const request = setGeolocation({ status: 'idle' })
+
+    const { result } = renderHook(() => useActiveLocation())
+
+    act(() => {
+      if (result.current.status === 'needs-manual') {
+        result.current.requestGeolocation?.()
+      }
+    })
+
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+
+  // A visible action switches to manual entry even after auto-detection succeeded
   it('switches from an active geolocation to needing manual entry on request', () => {
     setGeolocation({ status: 'granted', location: AUTO_LOCATION })
 
@@ -87,5 +130,37 @@ describe('useActiveLocation', () => {
     })
 
     expect(result.current).toMatchObject({ status: 'active', location: MANUAL_LOCATION })
+  })
+
+  // A manually-entered location doesn't linger and shadow a fresh
+  // geolocation grant requested afterwards.
+  it('clears a previously submitted manual location when geolocation is requested again', () => {
+    const request = setGeolocation({ status: 'idle' })
+
+    const { result, rerender } = renderHook(() => useActiveLocation())
+
+    act(() => {
+      if (result.current.status === 'needs-manual') {
+        result.current.setManualLocation(MANUAL_LOCATION)
+      }
+    })
+    expect(result.current).toMatchObject({ status: 'active', location: MANUAL_LOCATION })
+
+    act(() => {
+      if (result.current.status === 'active') {
+        result.current.requestManualEntry()
+      }
+    })
+    act(() => {
+      if (result.current.status === 'needs-manual') {
+        result.current.requestGeolocation?.()
+      }
+    })
+    expect(request).toHaveBeenCalledTimes(1)
+
+    setGeolocation({ status: 'granted', location: AUTO_LOCATION }, request)
+    rerender()
+
+    expect(result.current).toMatchObject({ status: 'active', location: AUTO_LOCATION })
   })
 })

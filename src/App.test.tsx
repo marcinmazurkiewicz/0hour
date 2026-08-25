@@ -42,42 +42,81 @@ describe('App', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/locating/i)
   })
 
-  // Screen state 4: Manual entry
-  it('shows the location form when manual entry is needed', () => {
-    setActiveLocation({ status: 'needs-manual', setManualLocation: vi.fn() })
+  // Screen state 4: Manual entry — this is also the default landing state
+  // now that geolocation is never requested automatically (see the "My
+  // location" button test below).
+  it('shows the location form when manual entry is needed, with no error', () => {
+    setActiveLocation({
+      status: 'needs-manual',
+      setManualLocation: vi.fn(),
+      requestGeolocation: vi.fn(),
+    })
     render(<App />)
 
     expect(screen.getByLabelText(/latitude/i)).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
-  // Reproduces the reported bug: geolocation fails (for any reason) and the
-  // user lands on the manual form with no explanation and no way to retry
-  // without a full page reload.
-  it('explains why geolocation failed and offers a retry when it caused the manual form', () => {
+  // Geolocation is opt-in: nothing is requested on load, only when this
+  // button is pressed (fixes it silently reporting "denied" on browsers
+  // that never even show the permission prompt for an unrequested attempt,
+  // e.g. over plain HTTP to a LAN address).
+  it('offers a "My location" button that requests geolocation on click', () => {
+    const requestGeolocation = vi.fn()
     setActiveLocation({
       status: 'needs-manual',
       setManualLocation: vi.fn(),
+      requestGeolocation,
+    })
+    render(<App />)
+
+    const button = screen.getByRole('button', { name: /my location/i })
+    fireEvent.click(button)
+
+    expect(requestGeolocation).toHaveBeenCalledTimes(1)
+  })
+
+  it('hides the "My location" button when geolocation is unsupported', () => {
+    setActiveLocation({
+      status: 'needs-manual',
+      setManualLocation: vi.fn(),
+      requestGeolocation: null,
+    })
+    render(<App />)
+
+    expect(screen.queryByRole('button', { name: /my location/i })).not.toBeInTheDocument()
+  })
+
+  // Reproduces the reported bug: geolocation fails (for any reason) and the
+  // user lands on the manual form with no explanation.
+  it('explains why geolocation failed when it caused the manual form', () => {
+    setActiveLocation({
+      status: 'needs-manual',
+      setManualLocation: vi.fn(),
+      requestGeolocation: vi.fn(),
       geolocationErrorReason: 'position-unavailable',
     })
     render(<App />)
 
     expect(screen.getByRole('alert')).toHaveTextContent(/couldn't determine your location/i)
-    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /my location/i })).toBeInTheDocument()
   })
 
-  it('retrying geolocation causes a fresh useActiveLocation call', () => {
+  // Reproduces the reported bug: clicking "My location" over plain HTTP to
+  // a non-localhost address (e.g. a LAN IP) fails with a permission-denied
+  // error without the browser ever showing a prompt — explain that
+  // specifically, and hide the button since retrying can't help.
+  it('explains an insecure context and hides the "My location" button, since retrying cannot help', () => {
     setActiveLocation({
       status: 'needs-manual',
       setManualLocation: vi.fn(),
-      geolocationErrorReason: 'permission-denied',
+      requestGeolocation: null,
+      geolocationErrorReason: 'insecure-context',
     })
     render(<App />)
 
-    const callsBefore = mockUseActiveLocation.mock.calls.length
-    fireEvent.click(screen.getByRole('button', { name: /try again/i }))
-
-    expect(mockUseActiveLocation.mock.calls.length).toBeGreaterThan(callsBefore)
+    expect(screen.getByRole('alert')).toHaveTextContent(/https/i)
+    expect(screen.queryByRole('button', { name: /my location/i })).not.toBeInTheDocument()
   })
 
   // Screen state 2: Located — both clocks and the source badge
@@ -92,6 +131,7 @@ describe('App', () => {
       systemTime: new Date(2026, 5, 21, 6, 30, 0),
       elapsedMs: 2 * 60 * 60 * 1000,
       dayLengthMs: 24 * 60 * 60 * 1000,
+      sunriseTime: new Date(2026, 5, 21, 4, 30, 0),
     })
 
     render(<App />)
@@ -99,6 +139,8 @@ describe('App', () => {
     expect(screen.getByText('System Time')).toBeInTheDocument()
     expect(screen.getByText('Zero Hour Time')).toBeInTheDocument()
     expect(screen.getByText('02:00:00')).toBeInTheDocument()
+    expect(screen.getByText(/sunrise was at 04:30:00/i)).toBeInTheDocument()
+    expect(screen.getByText(/zero hour day will last 24:00:00/i)).toBeInTheDocument()
     expect(screen.getByText(/detected automatically/i)).toBeInTheDocument()
   })
 
@@ -115,5 +157,20 @@ describe('App', () => {
 
     expect(screen.getByText(/doesn't rise|does not rise/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /change location/i })).toBeInTheDocument()
+  })
+
+  // Compare tab: reachable via the tab switcher, and the Clock tab's content
+  // unmounts while it isn't active.
+  it('switches to the Compare tab and away from the Clock tab', () => {
+    setActiveLocation({ status: 'pending' })
+    setClock({ status: 'loading' })
+    render(<App />)
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Compare' }))
+
+    expect(screen.getByRole('heading', { name: 'Location A' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Location B' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Compare' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.queryByText(/locating/i)).not.toBeInTheDocument()
   })
 })
