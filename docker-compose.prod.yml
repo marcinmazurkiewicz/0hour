@@ -5,7 +5,7 @@
 # published port and handles Let's Encrypt itself. See DEPLOYMENT.md for
 # the host-side Caddy site block.
 services:
-  app:
+  0hour:
     build:
       context: .
       dockerfile: Dockerfile
