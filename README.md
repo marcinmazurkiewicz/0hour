@@ -33,15 +33,15 @@ make test-coverage  # unit/component tests with coverage report
 
 ## Environment Variables
 
-None are required for development. Production uses exactly one, non-secret variable:
+None are required for development. Production uses exactly one, optional, non-secret variable:
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `SITE_ADDRESS` | Production only | The domain Caddy requests a Let's Encrypt certificate for (see `.env.example`) |
+| `APP_PORT` | No (defaults to `8080`) | Loopback port the production container publishes to; the VPS's host-level Caddy reverse-proxies to it (see `.env.example`) |
 
 ## Architecture
 
-Static client-only single-page application (React + TypeScript + Vite), served in production by [Caddy](https://caddyserver.com/) for automatic HTTPS. No server-side code, no database. See [`.prodready/design/architecture/pattern.md`](.prodready/design/architecture/pattern.md) for the full rationale and [`.prodready/design/architecture/tech-stack.md`](.prodready/design/architecture/tech-stack.md) for the stack.
+Static client-only single-page application (React + TypeScript + Vite), served in production by a containerized [Caddy](https://caddyserver.com/) that in turn sits behind the VPS's own host-level Caddy, which owns the domain and automatic HTTPS (see [ADR-007](.prodready/design/architecture/adr/ADR-007-host-level-reverse-proxy.md)). No server-side code, no database. See [`.prodready/design/architecture/pattern.md`](.prodready/design/architecture/pattern.md) for the full rationale and [`.prodready/design/architecture/tech-stack.md`](.prodready/design/architecture/tech-stack.md) for the stack.
 
 ## API
 

@@ -53,8 +53,10 @@ format-check: ## Check formatting without writing
 # Production
 # ===========================================
 # No database service: ZeroHourClock has no backend (ADR-002) — the only
-# production service is Caddy, serving the static build. Requires .env
-# with SITE_ADDRESS set to your domain (see .env.example).
+# production service is Caddy, serving the static build on a loopback-only
+# port. The VPS's own host-level Caddy reverse_proxy's the real domain to
+# it and owns TLS (ADR-007, supersedes ADR-004). Optionally set APP_PORT
+# in .env (see .env.example).
 
 docker-build: ## Build the production Docker image (Caddy runner stage)
 	docker build --target runner -t zerohourclock:latest .

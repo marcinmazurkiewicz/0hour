@@ -1,7 +1,9 @@
 # Production. No database service (ADR-002) — the only service is Caddy
-# serving the static production build, with automatic Let's Encrypt HTTPS
-# (ADR-004). caddy_data/caddy_config persist the TLS certificate across
-# restarts so it isn't re-provisioned (and rate-limited) every deploy.
+# serving the static production build. It does NOT own TLS or a domain:
+# the VPS runs its own host-level Caddy in front of several domains
+# (ADR-007, supersedes ADR-004), which reverse_proxy's to this container's
+# published port and handles Let's Encrypt itself. See DEPLOYMENT.md for
+# the host-side Caddy site block.
 services:
   app:
     build:
@@ -9,23 +11,13 @@ services:
       dockerfile: Dockerfile
       target: runner
     ports:
-      - '80:80'
-      - '443:443'
-    environment:
-      # Fails fast with a clear message instead of starting Caddy with a
-      # blank site address (which produces a confusing Caddyfile parse
-      # error) if .env wasn't configured — see .env.example.
-      - SITE_ADDRESS=${SITE_ADDRESS:?Set SITE_ADDRESS in .env to your production domain (see .env.example)}
-    volumes:
-      - caddy_data:/data
-      - caddy_config:/config
+      # Bound to loopback only — never exposed directly to the internet.
+      # The host's Caddy reverse_proxy's to this port. Pick a port that
+      # doesn't collide with other services already on the box.
+      - '127.0.0.1:${APP_PORT:-8080}:80'
     restart: unless-stopped
     deploy:
       resources:
         limits:
           cpus: '0.5'
           memory: 128M
-
-volumes:
-  caddy_data:
-  caddy_config:

@@ -1,7 +1,7 @@
 # ADR-004: Reverse Proxy & HTTPS
 
 ## Status
-Accepted
+Superseded by [ADR-007](ADR-007-host-level-reverse-proxy.md) — the app's Caddy no longer binds host ports 80/443 or owns TLS directly; the VPS's host-level Caddy (fronting several domains) does that instead, reverse-proxying to the app container. The rationale for choosing Caddy itself (vs. Nginx/Traefik) below still holds.
 
 ## Date
 2026-08-22

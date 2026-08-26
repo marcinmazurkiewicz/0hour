@@ -1,19 +1,15 @@
-# See ADR-004 (design/architecture/adr/ADR-004-reverse-proxy-https.md).
-# SITE_ADDRESS defaults to ":80" so this works out of the box in local/dev
-# and CI verification without a real domain. In production
-# (docker-compose.prod.yml, Build phase), SITE_ADDRESS is set to the real
-# domain and Caddy automatically provisions a Let's Encrypt certificate.
-{$SITE_ADDRESS::80} {
+# In-container Caddyfile. This Caddy instance only serves the static
+# build on plain HTTP :80 inside the app container — it does NOT own the
+# domain or TLS. The VPS runs its own host-level Caddy in front of several
+# domains; that host Caddy terminates HTTPS/Let's Encrypt and
+# reverse_proxy's the site's domain to this container's published port.
+# See ADR-007 (design/architecture/adr/ADR-007-host-level-reverse-proxy.md,
+# supersedes ADR-004) and DEPLOYMENT.md for the host-side Caddy snippet.
+:80 {
 	root * /srv
 	encode gzip
 	file_server
 	try_files {path} /index.html
-
-	# Security headers (OWASP A05 — Security Misconfiguration). The app is
-	# otherwise fully self-contained; the exceptions are map tiles from
-	# OpenFreeMap (ADR-005) and place-name search via Nominatim (ADR-006)
-	# for the location picker, scoped narrowly via connect-src/img-src/
-	# worker-src rather than relaxing default-src.
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin

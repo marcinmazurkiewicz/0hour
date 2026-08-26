@@ -29,11 +29,20 @@ The application is therefore a **static bundle of HTML/CSS/JS**, built once and 
                      │ HTTPS (static assets only)
                      ▼
 ┌─────────────────────────────────────────────┐
+│  Host-level Caddy on VPS                      │
+│  Owns the domain, automatic HTTPS via         │
+│  Let's Encrypt, fronts several domains        │
+└───────────────────┬───────────────────────────┘
+                     │ reverse_proxy, loopback only
+                     ▼
+┌─────────────────────────────────────────────┐
 │  Docker container on VPS                      │
-│  Caddy — serves the pre-built static bundle,  │
-│  automatic HTTPS via Let's Encrypt            │
+│  Caddy — serves the pre-built static bundle   │
+│  over plain HTTP                              │
 └─────────────────────────────────────────────┘
 ```
+
+(ADR-007, supersedes ADR-004.)
 
 ## Key Decisions
 - No backend service, no database, no ORM (see ADR-002).

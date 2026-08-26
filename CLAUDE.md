@@ -50,7 +50,7 @@ Every `.ts`/`.tsx` file under `src/lib/` and `src/hooks/` has a co-located `*.te
 
 ### Deployment
 
-Single Docker service in production: Caddy serves the static build with automatic Let's Encrypt HTTPS (`ADR-004-reverse-proxy-https.md`). `docker-compose.prod.yml` requires `SITE_ADDRESS` (the only prod env var, non-secret — see `.env.example`) and fails fast if it's unset. See `DEPLOYMENT.md` for the full runbook and `Caddyfile` for the proxy config.
+Single Docker service in production: Caddy serves the static build over plain HTTP on a loopback-only port (`APP_PORT`, optional prod env var, non-secret — see `.env.example`). It does not own the domain or TLS — the VPS's own host-level Caddy (fronting several other domains on the same box) `reverse_proxy`s the app's domain to that port and handles Let's Encrypt itself (`ADR-007-host-level-reverse-proxy.md`, supersedes `ADR-004-reverse-proxy-https.md`). See `DEPLOYMENT.md` for the full runbook, including the host-side Caddy site-block snippet, and `Caddyfile` for the in-container config.
 
 ### `.prodready/` and `docs/`
 
